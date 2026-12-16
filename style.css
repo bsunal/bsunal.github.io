@@ -272,6 +272,7 @@ a {
     min-height: 100px;
     cursor: pointer;
     list-style: none;
+    transition: background 0.3s ease, padding 0.3s ease;
 }
 
 .experience-entry summary::-webkit-details-marker {
@@ -342,6 +343,7 @@ a {
     min-height: 105px;
     cursor: pointer;
     list-style: none;
+    transition: background 0.3s ease, padding 0.3s ease;
 }
 
 .project summary::-webkit-details-marker {
@@ -1049,4 +1051,33 @@ a {
     .project-figure-contained img {
         max-width: 100%;
     }
+}
+
+/* Expandable row hover interaction */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .experience-entry summary:hover,
+    .project summary:hover {
+        background: #0c0c0c;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .experience-entry summary:hover .experience-name,
+    .project summary:hover .project-name {
+        color: var(--accent);
+    }
+
+    .experience-entry summary:hover .experience-toggle,
+    .project summary:hover .project-toggle {
+        transform: scale(1.2);
+    }
+
+}
+
+.experience-entry summary:focus-visible,
+.project summary:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: -2px;
 }
