@@ -267,52 +267,395 @@
 
                 <div class="project-list">
 
-                    <!-- HICONNECTS -->
+                    <!-- AVL-DRIVE -->
 
                     <details class="project">
 
                         <summary>
                             <span class="project-number mono">01</span>
-                            <span class="project-name">HiConnects</span>
-                            <span class="project-type mono">AUTONOMOUS DRIVING</span>
+                            <span class="project-name">AVL-DRIVE</span>
+                            <span class="project-type mono">COMMERCIAL SOFTWARE</span>
                             <span class="project-toggle">+</span>
                         </summary>
 
                         <div class="project-body">
 
                             <p class="project-description">
-                                Developing reinforcement learning agents
-                                for autonomous driving, integrating custom
-                                SAC and PPO implementations with CARLA and ROS 1.
+                                AVL-DRIVE is a commercial software platform for the
+                                objective evaluation of vehicle attributes, helping
+                                automotive engineers analyse vehicle behaviour and
+                                assess performance throughout vehicle development.
                             </p>
+
+                            <div class="project-contribution">
+
+                                <span class="project-subheading mono">MY CONTRIBUTION</span>
+
+                                <p class="project-note">
+                                    Contributed across multiple areas of a large-scale
+                                    commercial automotive software application, working
+                                    with different modules and technologies as project
+                                    requirements evolved. Implemented customer-driven
+                                    features, resolved defects and addressed security
+                                    vulnerabilities across the application.
+                                </p>
+
+                                <p class="project-note">
+                                    Collaborated throughout the Agile development lifecycle,
+                                    participating in code reviews, backlog refinement,
+                                    sprint planning and sprint reviews. Worked closely
+                                    with customer requirements to understand requested
+                                    functionality and translate it into software improvements.
+                                </p>
+
+                            </div>
+
+                            <div class="project-resources">
+
+                                <span class="mono">OFFICIAL AVL RESOURCES</span>
+
+                                <a
+                                    href="https://experience.avl.com/products/avl-drive"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    AVL-DRIVE — Product overview <span>↗</span>
+                                </a>
+
+                                <a
+                                    href="https://www.avl.com/en/webinars/how-assess-ride-comfort-and-handling-objectively"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    How to assess ride comfort and handling objectively — Webinar
+                                    <span>↗</span>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </details>
+
+                    <!-- HICONNECTS -->
+
+                    <details class="project">
+
+                        <summary>
+                            <span class="project-number mono">02</span>
+                            <span class="project-name">HiConnects</span>
+                            <span class="project-type mono">AUTONOMOUS DRIVING / REINFORCEMENT LEARNING</span>
+                            <span class="project-toggle">+</span>
+                        </summary>
+
+                        <div class="project-body">
+
+                            <!-- OVERVIEW -->
+
+                            <p class="project-description">
+                                Exploring hierarchical reinforcement learning for autonomous
+                                driving through specialized agents responsible for individual
+                                driving behaviours. Implemented custom reinforcement learning
+                                agents for speed adaptation and lane changing, integrating
+                                them with CARLA and ROS 1.
+                            </p>
+
+                            <div class="project-contribution">
+
+                                <span class="project-subheading mono">MY CONTRIBUTION</span>
+
+                                <p class="project-note">
+                                    Designed and implemented a custom Soft Actor-Critic (SAC)
+                                    agent for adaptive speed control, including the reinforcement
+                                    learning environment, state representation, reward function
+                                    and training pipeline. Integrated the agent into a CARLA
+                                    simulation environment using ROS 1.
+                                </p>
+
+                                <p class="project-note">
+                                    Also implemented a Proximal Policy Optimization (PPO)
+                                    agent for lane changing, demonstrating basic autonomous
+                                    lane-changing behaviour as an initial prototype.
+                                </p>
+
+                                <p class="project-note">
+                                    Evaluated the speed adaptation agent against an analytical
+                                    control baseline on both training and unseen maps, and
+                                    investigated its decision-making behaviour using SHAP.
+                                </p>
+
+                            </div>
 
                             <div class="project-tags mono">
-                                C++ / PYTHON / ROS 1 / CARLA / RL
+                                C++ / PYTHON / ROS 1 / CARLA / PYTORCH / SAC / PPO / SHAP
                             </div>
 
-                            <div class="media-placeholder">
-                                <span class="mono">PROJECT VIDEO / IMAGE</span>
-                                <p>Replace this area with your CARLA demonstration.</p>
+
+                            <div class="project-section">
+
+                                <span class="project-subheading mono">01 / SYSTEM ARCHITECTURE</span>
+
+                                <h3>From specialized agents to hierarchical control</h3>
+
+                                <p class="project-note">
+                                    The broader research objective was a hierarchical reinforcement
+                                    learning architecture in which a high-level agent selects and
+                                    coordinates specialized low-level agents responsible for
+                                    individual driving behaviours.
+                                </p>
+
+                                <p class="project-note">
+                                    The proposed architecture included lane keeping, lane changing,
+                                    speed adjustment, obstacle avoidance, highway entrance and exit,
+                                    stopping and starting, turning and parking. The high-level agent
+                                    was intended to use data from the project's interpretation team
+                                    to select the appropriate behaviour.
+                                </p>
+
+                                <p class="project-note">
+                                    I independently implemented the speed adaptation and lane-changing
+                                    agents. The complete hierarchical coordination system remained
+                                    a proposed architecture.
+                                </p>
+
+                                <figure class="project-figure">
+                                    <img
+                                        src="images/hiconnects-hrl-architecture.png"
+                                        alt="Proposed hierarchical reinforcement learning architecture showing high-level and specialized low-level driving agents"
+                                        loading="lazy"
+                                    >
+                                    <figcaption class="mono">
+                                        PROPOSED HIERARCHICAL REINFORCEMENT LEARNING ARCHITECTURE
+                                    </figcaption>
+                                </figure>
+
                             </div>
 
-                            <div class="project-results">
+                            <!-- SPEED ADAPTATION -->
 
-                                <div>
-                                    <strong>92%</strong>
-                                    <span>Lower speed tracking error</span>
+                            <div class="project-section">
+
+                                <span class="project-subheading mono">02 / SPEED ADAPTATION · SAC</span>
+
+                                <h3>Learning adaptive longitudinal control</h3>
+
+                                <p class="project-note">
+                                    The speed adaptation task was formulated as a Markov
+                                    Decision Process and solved using Soft Actor-Critic (SAC),
+                                    a maximum-entropy reinforcement learning algorithm
+                                    suitable for continuous action spaces.
+                                </p>
+
+                                <p class="project-note">
+                                    The agent observed lateral deviation from the road centre,
+                                    future road curvature, vehicle speed and reference-speed
+                                    error. It produced continuous speed adjustments, while
+                                    conventional lateral control was handled by Pure Pursuit.
+                                    The reward function balanced lane keeping, speed tracking
+                                    and collision avoidance.
+                                </p>
+
+                                <div class="project-detail-grid">
+
+                                    <div>
+                                        <span class="mono">STATE SPACE</span>
+                                        <ul>
+                                            <li>Lateral deviation</li>
+                                            <li>Future road curvature</li>
+                                            <li>Vehicle speed</li>
+                                            <li>Reference-speed error</li>
+                                        </ul>
+                                    </div>
+
+                                    <div>
+                                        <span class="mono">ACTION SPACE</span>
+                                        <ul>
+                                            <li>Continuous speed adjustment (ΔV)</li>
+                                        </ul>
+                                    </div>
+
                                 </div>
 
-                                <div>
-                                    <strong>52%</strong>
-                                    <span>Higher average velocity</span>
-                                </div>
+                                <p class="project-note">
+                                    Training used entropy regularization over approximately
+                                    350 episodes and 320,000 simulation steps, with a replay
+                                    buffer of 1 million transitions and a batch size of 256.
+                                </p>
+
+                                <figure class="project-figure project-figure-contained project-figure-light project-figure-training">
+                                    <img
+                                        src="images/hiconnects-train-curve.png"
+                                        alt="SAC training reward per episode and moving average reward over 350 episodes"
+                                        loading="lazy"
+                                    >
+                                    <figcaption class="mono">
+                                        SAC TRAINING · EPISODE REWARD
+                                    </figcaption>
+                                </figure>
 
                             </div>
 
-                            <p class="project-note">
-                                Evaluated on an unseen test map.
-                                Results compared with the project baseline.
-                            </p>
+
+                            <!-- DEMONSTRATION -->
+
+                            <div class="project-section">
+
+                                <span class="project-subheading mono">03 / EXPERIMENTAL DEMONSTRATION</span>
+
+                                <h3>Testing generalization across environments</h3>
+
+                                <p class="project-note">
+                                    The trained agent was evaluated using the same reference speed
+                                    profile on two CARLA maps: Town04, used during training, and
+                                    Round01, an unseen test environment. This allowed us to examine
+                                    whether the learned speed adaptation policy generalized beyond
+                                    its training environment.
+                                </p>
+
+                                <div class="project-video-grid">
+
+                                    <div class="project-video-item">
+                                        <div class="project-video">
+                                            <iframe
+                                                src="https://www.youtube-nocookie.com/embed/b6TedqF-rIg"
+                                                title="SAC speed adaptation on CARLA Town04 training map"
+                                                loading="lazy"
+                                                allowfullscreen>
+                                            </iframe>
+                                        </div>
+                                        <span class="mono">TRAINING MAP / TOWN04</span>
+                                        <p>Evaluation on the training environment.</p>
+                                    </div>
+
+                                    <div class="project-video-item">
+                                        <div class="project-video">
+                                            <iframe
+                                                src="https://www.youtube-nocookie.com/embed/5JytgCppYrU"
+                                                title="SAC speed adaptation on unseen CARLA Round01 map"
+                                                loading="lazy"
+                                                allowfullscreen>
+                                            </iframe>
+                                        </div>
+                                        <span class="mono">UNSEEN MAP / ROUND01</span>
+                                        <p>Evaluation on an environment not used during training.</p>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- RESULTS -->
+
+                            <div class="project-section">
+
+                                <span class="project-subheading mono">04 / RESULTS</span>
+
+                                <h3>Generalization without sacrificing speed tracking</h3>
+
+                                <div class="project-results">
+
+                                    <div>
+                                        <strong>92%</strong>
+                                        <span>Lower speed-tracking error</span>
+                                    </div>
+
+                                    <div>
+                                        <strong>52%</strong>
+                                        <span>Higher average velocity</span>
+                                    </div>
+
+                                </div>
+
+                                <p class="project-note">
+                                    On the unseen test map, the RL agent achieved a speed-tracking
+                                    error of 0.68 m/s and an average velocity of 24.59 m/s,
+                                    compared with 8.88 m/s and 16.19 m/s respectively for the
+                                    analytical baseline.
+                                </p>
+
+                                <p class="project-note">
+                                    The agent maintained comparable lateral deviation while
+                                    achieving higher average velocity. The analytical baseline
+                                    was adapted from previously published curvature-based
+                                    speed-control research.
+                                </p>
+
+                                <figure class="project-figure project-figure-light">
+                                    <img
+                                        src="images/hiconnects-results.png"
+                                        alt="Comparison of lateral deviation, road curvature and velocity tracking for the SAC agent on the training and unseen maps, and the analytical baseline"
+                                        loading="lazy"
+                                    >
+                                    <figcaption class="mono">
+                                        TRAINING MAP VS UNSEEN TEST MAP VS ANALYTICAL BASELINE
+                                    </figcaption>
+                                </figure>
+
+                            </div>
+
+                            <!-- INTERPRETABILITY -->
+
+                            <div class="project-section">
+
+                                <span class="project-subheading mono">05 / INTERPRETABILITY</span>
+
+                                <h3>Understanding the agent's decisions</h3>
+
+                                <p class="project-note">
+                                    SHAP (SHapley Additive exPlanations) was used to investigate
+                                    how the agent's input features influenced its speed adaptation
+                                    decisions. The analysis examined reference speed, lateral
+                                    deviation, vehicle speed and road curvature.
+                                </p>
+
+                                <figure class="project-figure project-figure-contained project-figure-light">
+                                    <img
+                                        src="images/hiconnects-shap.png"
+                                        alt="SHAP summary plot showing the influence of reference speed, lateral deviation, vehicle speed and road curvature on the SAC model output"
+                                        loading="lazy"
+                                    >
+                                    <figcaption class="mono">
+                                        SHAP FEATURE CONTRIBUTIONS
+                                    </figcaption>
+                                </figure>
+
+                            </div>
+
+                            <!-- LANE CHANGING -->
+
+                            <div class="project-section">
+
+                                <span class="project-subheading mono">06 / ADDITIONAL AGENT · PPO</span>
+
+                                <h3>Lane-changing prototype</h3>
+
+                                <p class="project-note">
+                                    In parallel with speed adaptation, I implemented and
+                                    trained a PPO-based lane-changing agent. The prototype
+                                    demonstrated basic autonomous lane-changing behaviour,
+                                    but required further training and hyperparameter tuning
+                                    to achieve reliable performance.
+                                </p>
+
+                            </div>
+
+
+                            <!-- PUBLICATION -->
+
+                            <div class="project-resources">
+
+                                <span class="mono">PUBLICATION</span>
+
+                                <a
+                                    href="https://www.eleco.org.tr/ELECO2025/Eleco2025-Papers/89.pdf"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    An Explainable RL-Based Speed Adaptation Framework
+                                    for Autonomous Driving Using a Custom CARLA Environment
+                                    — ELECO 2025 <span>↗</span>
+                                </a>
+
+                            </div>
 
                         </div>
 
@@ -324,7 +667,7 @@
                     <details class="project">
 
                         <summary>
-                            <span class="project-number mono">02</span>
+                            <span class="project-number mono">03</span>
                             <span class="project-name">Surgical Robotics</span>
                             <span class="project-type mono">ROBOTIC MANIPULATION</span>
                             <span class="project-toggle">+</span>
@@ -350,40 +693,6 @@
                         </div>
 
                     </details>
-
-
-                    <!-- AVL DRIVE -->
-
-                    <details class="project">
-
-                        <summary>
-                            <span class="project-number mono">03</span>
-                            <span class="project-name">AVL-DRIVE</span>
-                            <span class="project-type mono">COMMERCIAL SOFTWARE</span>
-                            <span class="project-toggle">+</span>
-                        </summary>
-
-                        <div class="project-body">
-
-                            <p class="project-description">
-                                Commercial C++ software development for
-                                automotive evaluation tools, alongside
-                                research and development work.
-                            </p>
-
-                            <div class="project-tags mono">
-                                C++ / QT5 / QT6 / POSTGRESQL / PYTHON
-                            </div>
-
-                            <div class="media-placeholder">
-                                <span class="mono">PROJECT VISUALS</span>
-                                <p>Only use approved, non-confidential material here.</p>
-                            </div>
-
-                        </div>
-
-                    </details>
-
 
                     <!-- ROVER AND FARMBOT -->
 
