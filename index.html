@@ -669,56 +669,646 @@
                         <summary>
                             <span class="project-number mono">03</span>
                             <span class="project-name">Surgical Robotics</span>
-                            <span class="project-type mono">ROBOTIC MANIPULATION</span>
+                            <span class="project-type mono">SURGICAL TELEOPERATION / MANIPULATION</span>
                             <span class="project-toggle">+</span>
                         </summary>
 
                         <div class="project-body">
 
                             <p class="project-description">
-                                Research in robotic teleoperation, haptic
-                                interaction, adaptive inverse kinematics
-                                and null-space optimization.
+                                Research on improving dexterous manipulation in robot-assisted
+                                surgery through adaptive inverse kinematics, haptic teleoperation,
+                                null-space optimization and learning-based autonomous suturing.
                             </p>
 
-                            <div class="project-tags mono">
-                                C++ / ROBOTICS / HAPTICS / IK / FRANKA / UR3
+                            <div class="project-contribution">
+                                <span class="project-subheading mono">RESEARCH OVERVIEW</span>
+
+                                <p class="project-note">
+                                    During my work at the Özyeğin University Robotics Lab, I
+                                    investigated methods for making highly redundant surgical
+                                    manipulators easier and more effective to operate. The work
+                                    covered two complementary directions: assisting a human
+                                    teleoperator with real-time kinematic adaptation and haptic
+                                    feedback, and learning motion primitives for autonomous
+                                    suturing tasks.
+                                </p>
+
+                                <p class="project-note">
+                                    The teleoperation research was evaluated on highly redundant
+                                    surgical robot configurations, including a 9-DOF UR3-based
+                                    setup and a later 10-DOF Franka-based platform, each used with
+                                    a Da Vinci EndoWrist instrument.
+                                </p>
                             </div>
 
-                            <div class="media-placeholder">
-                                <span class="mono">PROJECT VIDEO / IMAGE</span>
-                                <p>Robot demonstrations, research visuals and diagrams.</p>
+                            <div class="project-tags mono">
+                                C++ / PYTHON / ROS / SURGICAL ROBOTICS / TELEOPERATION / HAPTICS /
+                                INVERSE KINEMATICS / NULL-SPACE OPTIMIZATION / LEARNING FROM DEMONSTRATION
+                            </div>
+
+                            <!-- ADAPTIVE INVERSE KINEMATICS -->
+
+                            <div class="project-section">
+                                <span class="project-subheading mono">01 / ADAPTIVE INVERSE KINEMATICS</span>
+
+                                <h3>Adapting robot motion to the task</h3>
+
+                                <p class="project-note">
+                                    Redundant manipulators can reach the same end-effector pose
+                                    through multiple joint configurations. In constrained
+                                    surgical workspaces, a configuration that is suitable for
+                                    precise motion can limit the operator's reachable workspace
+                                    or make larger movements slow and awkward.
+                                </p>
+
+                                <p class="project-note">
+                                    I worked on a kinematics-based method that automatically
+                                    selects between possible robot configurations in real time.
+                                    The method adapts motion scaling according to the task and
+                                    the operator's input, aiming to preserve precise control when
+                                    needed while allowing faster, broader movements when the task
+                                    permits.
+                                </p>
+
+                                <div class="project-results surgical-results">
+                                    <div>
+                                        <strong>~24%</strong>
+                                        <span>Improvement reported in task performance</span>
+                                    </div>
+                                </div>
+
+                                <p class="project-note">
+                                    In the reported user study with 10 participants, the adaptive
+                                    approach improved task completion performance and reduced
+                                    clutching compared with the non-adaptive condition.
+                                </p>
+
+                                <div class="project-resources">
+                                    <span class="mono">RELATED PUBLICATION</span>
+                                    <a href="https://doi.org/10.1109/ICARM.2019.8834157"
+                                       target="_blank" rel="noopener noreferrer">
+                                        Adaptive Inverse Kinematics of a 9-DOF Surgical Robot
+                                        for Effective Manipulation — ICARM 2019 <span>↗</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- TELEOPERATION AND HAPTICS -->
+
+                            <div class="project-section">
+                                <span class="project-subheading mono">02 / TELEOPERATION & HAPTIC FEEDBACK</span>
+
+                                <h3>Keeping the operator in control</h3>
+
+                                <p class="project-note">
+                                    The teleoperation work explored how a surgeon can control a
+                                    redundant surgical manipulator through a haptic interface.
+                                    The setup combined a master input device, robot control and
+                                    foot-pedal clutching, allowing the operator to reposition the
+                                    input device without changing the robot's pose.
+                                </p>
+
+                                <p class="project-note">
+                                    I also investigated task-specific directional force cues.
+                                    Rather than presenting force feedback as a generic signal,
+                                    the approach used directional cues to communicate
+                                    task-relevant information to the operator during manipulation.
+                                    The demonstration below shows the haptic interaction and
+                                    changes in the force-feedback signals.
+                                </p>
+
+                                <div class="project-video-grid surgical-video-grid">
+
+                                    <div class="project-video-item">
+                                        <div class="project-video">
+                                            <iframe
+                                                src="https://www.youtube-nocookie.com/embed/652zxQXM8HY"
+                                                title="Surgical robot teleoperation demonstration — ICARM 2019"
+                                                loading="lazy"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                referrerpolicy="strict-origin-when-cross-origin"
+                                                allowfullscreen>
+                                            </iframe>
+                                        </div>
+                                        <span class="mono">TELEOPERATION DEMONSTRATION / ICARM 2019</span>
+                                        <p>Master–slave teleoperation, haptic interface and pedal-based clutching.</p>
+                                    </div>
+
+                                    <div class="project-video-item">
+                                        <div class="project-video">
+                                            <iframe
+                                                src="https://www.youtube-nocookie.com/embed/poMyVozhdcg"
+                                                title="Task-specific directional force cues"
+                                                loading="lazy"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                referrerpolicy="strict-origin-when-cross-origin"
+                                                allowfullscreen>
+                                            </iframe>
+                                        </div>
+                                        <span class="mono">TASK-SPECIFIC DIRECTIONAL FORCE CUES</span>
+                                        <p>Directional haptic feedback and force-signal changes during the task.</p>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- NULL-SPACE OPTIMIZATION -->
+
+                            <div class="project-section">
+                                <span class="project-subheading mono">03 / NULL-SPACE OPTIMIZATION</span>
+
+                                <h3>Improving manipulability without changing the task</h3>
+
+                                <p class="project-note">
+                                    Redundancy also provides a way to improve the robot's
+                                    configuration while preserving the commanded end-effector
+                                    motion. I worked on null-space optimization to increase the
+                                    manipulator's manipulability index while maintaining the
+                                    primary task.
+                                </p>
+
+                                <p class="project-note">
+                                    The secondary objective uses the robot's redundant degrees
+                                    of freedom to move away from less favourable configurations.
+                                    The demonstration visualizes how the manipulability index
+                                    changes over time as the null-space objective is applied.
+                                </p>
+
+                                <div class="project-results surgical-results">
+                                    <div>
+                                        <strong>~62.4%</strong>
+                                        <span>Average manipulability-index increase</span>
+                                    </div>
+                                </div>
+
+                                <div class="project-video-grid surgical-video-grid">
+                                    <div class="project-video-item">
+                                        <div class="project-video">
+                                            <iframe
+                                                src="https://www.youtube-nocookie.com/embed/dNESoi6msVE"
+                                                title="Null-space optimization — manipulability index change over time"
+                                                loading="lazy"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                referrerpolicy="strict-origin-when-cross-origin"
+                                                allowfullscreen>
+                                            </iframe>
+                                        </div>
+                                        <span class="mono">MANIPULABILITY INDEX / NULL-SPACE OPTIMIZATION</span>
+                                        <p>Change in the manipulability index during null-space optimization.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- AUTONOMOUS SUTURING -->
+
+                            <div class="project-section">
+                                <span class="project-subheading mono">04 / LEARNING-BASED AUTONOMOUS SUTURING</span>
+
+                                <h3>Learning suturing primitives from demonstration</h3>
+
+                                <p class="project-note">
+                                    This collaborative research investigated learning from
+                                    demonstration for autonomous medical suturing. A conditional
+                                    neural network learned suturing motion primitives and
+                                    generated joint trajectories conditioned on selected
+                                    insertion points. A graphical interface allowed the user to
+                                    specify the desired insertion points; the generated
+                                    trajectories were combined with kinematic feedback to drive
+                                    an 11-DOF robotic system.
+                                </p>
+
+                                <p class="project-note">
+                                    I was a co-author of this work. The video below is the
+                                    autonomous suturing demonstration associated with the
+                                    CASE 2021 publication; it should be understood as a
+                                    demonstration of the collaborative system, not as a claim
+                                    that I developed the entire platform independently.
+                                </p>
+
+                                <div class="project-video-grid surgical-video-grid">
+                                    <div class="project-video-item">
+                                        <div class="project-video">
+                                            <iframe
+                                                src="https://www.youtube-nocookie.com/embed/nZ-CbJVDyhI"
+                                                title="Autonomous suturing demonstration — CASE 2021"
+                                                loading="lazy"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                referrerpolicy="strict-origin-when-cross-origin"
+                                                allowfullscreen>
+                                            </iframe>
+                                        </div>
+                                        <span class="mono">AUTONOMOUS SUTURING / CASE 2021</span>
+                                        <p>Collaborative learning-from-demonstration research for autonomous suturing.</p>
+                                    </div>
+                                </div>
+
+                                <div class="project-resources">
+                                    <span class="mono">RELATED PUBLICATION</span>
+                                    <a href="https://doi.org/10.1109/CASE49439.2021.9551415"
+                                       target="_blank" rel="noopener noreferrer">
+                                        Learning Medical Suturing Primitives for Autonomous Suturing
+                                        — CASE 2021 <span>↗</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- THESIS -->
+
+                            <div class="project-resources surgical-thesis">
+                                <span class="mono">MASTER'S THESIS</span>
+                                <a href="https://eresearch.ozyegin.edu.tr/entities/publication/bc1efa0f-f93b-40b3-a7e9-2b66732f6061"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Tele-operation and Control of Robotic Surgical Assistants
+                                    for Suturing Task — Özyeğin University <span>↗</span>
+                                </a>
                             </div>
 
                         </div>
 
                     </details>
 
-                    <!-- ROVER AND FARMBOT -->
+                    <!-- ROVER & FARMBOT -->
 
                     <details class="project">
 
                         <summary>
                             <span class="project-number mono">04</span>
                             <span class="project-name">Rover & FarmBot</span>
-                            <span class="project-type mono">ROBOTICS & AUTOMATION</span>
+                            <span class="project-type mono">ROBOTICS / EMBEDDED SYSTEMS</span>
                             <span class="project-toggle">+</span>
                         </summary>
 
                         <div class="project-body">
 
                             <p class="project-description">
-                                Robotic arm development for rover applications
-                                and an autonomous indoor farming system.
+                                Two undergraduate robotics projects spanning mobile robotics,
+                                robotic manipulation, embedded electronics and autonomous
+                                agricultural systems.
                             </p>
 
                             <div class="project-tags mono">
-                                PYTHON / C++ / ROS / OPENCV / EMBEDDED
+                                C++ / PYTHON / ROS / OPENCV / RASPBERRY PI / ARDUINO /
+                                EMBEDDED SYSTEMS / COMPUTER VISION
+                            </div>
+                            
+                            <!-- ROVER PROJECT -->
+
+                            <div class="project-section rover-project">
+
+                                <span class="project-subheading mono">01 / PLANETARY ROVER ROBOTICS</span>
+
+                                <h3>From Merih II to Theia</h3>
+
+                                <p class="project-note">
+                                    I was part of Özyeğin University's rover development team across
+                                    two generations of planetary rovers. My involvement evolved from
+                                    contributing to manipulator and locomotion development on Merih II
+                                    (2016) to leading the software team and owning the manipulator
+                                    software on Theia (2018).
+                                </p>
+
+                                <div class="project-tags mono">
+                                    ROBOTICS / ROS / PYTHON / C++ / INVERSE KINEMATICS /
+                                    PID CONTROL / EMBEDDED SYSTEMS
+                                </div>
+
+                                <!-- MERIH II -->
+
+                                <div class="project-section">
+                                    <span class="project-subheading mono">01.1 / MERIH II · 2016</span>
+
+                                    <h3>Early rover development</h3>
+
+                                    <figure class="project-figure rover-image-merih">
+                                        <img
+                                            src="images/merih-ii.jpg"
+                                            alt="Merih II planetary rover during field testing"
+                                            loading="lazy"
+                                        >
+                                        <figcaption class="mono">
+                                            MERIH II / 2016
+                                        </figcaption>
+                                    </figure>
+
+                                    <p class="project-note">
+                                        My first experience with planetary rover development was
+                                        through Merih II. I contributed to both the robotic arm
+                                        and locomotion systems, working alongside other members
+                                        of the team.
+                                    </p>
+
+                                    <p class="project-note">
+                                        This project introduced me to the practical challenges
+                                        of robotic manipulation, inverse kinematics, motor control
+                                        and integrating multiple subsystems into a mobile robot.
+                                        In particular, working with the arm's parallel-linkage
+                                        mechanism exposed me to the difficulties of deriving
+                                        and implementing inverse kinematics for a complex geometry.
+                                    </p>
+
+                                    <div class="project-resources">
+                                        <span class="mono">RELATED PUBLICATION · TURKISH</span>
+                                        <a
+                                            href="https://www.researchgate.net/profile/Mehmet-Yildirim-27/publication/322231613_Bir_Mars_Gezgininin_Denetimi_icin_Elektronik_Tasarim/links/5a4ce81a458515a6bc6da75d/Bir-Mars-Gezgininin-Denetimi-icin-Elektronik-Tasarim.pdf"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            Bir Mars Gezgininin Denetimi için Elektronik Tasarım
+                                            <span>↗</span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- THEIA -->
+
+                                <div class="project-section">
+                                    <span class="project-subheading mono">01.2 / THEIA · 2018</span>
+
+                                    <h3>Manipulator design coordination and software leadership</h3>
+
+                                    <figure class="project-figure rover-image-theia">
+                                        <img
+                                            src="images/theia-i.jpg"
+                                            alt="Theia planetary rover with its five-degree-of-freedom robotic arm"
+                                            loading="lazy"
+                                        >
+                                        <figcaption class="mono">
+                                            THEIA / 2018
+                                        </figcaption>
+                                    </figure>
+
+                                    <p class="project-note">
+                                        On Theia, I led the software team and took full ownership
+                                        of the robotic manipulator's software, including its
+                                        kinematic modelling, inverse kinematics and joint-level
+                                        control. I also worked closely with the mechanical team,
+                                        influencing design decisions to ensure that the arm's
+                                        geometry would remain practical to model and control.
+                                    </p>
+
+                                    <p class="project-note">
+                                        Having experienced the inverse-kinematics challenges of
+                                        Merih II's parallel-linkage arm, I became actively involved
+                                        in reviewing mechanical design changes before they were
+                                        finalized. The goal was to ensure that mechanical decisions
+                                        and control requirements were considered together.
+                                    </p>
+
+                                    <!-- MANIPULATOR SOFTWARE -->
+
+                                    <div class="project-section">
+                                        <span class="project-subheading mono">01.2.1 / MANIPULATOR CONTROL</span>
+
+                                        <h3>Cartesian control through Jacobian-based inverse kinematics</h3>
+
+                                        <p class="project-note">
+                                            Theia's five-degree-of-freedom manipulator was controlled
+                                            through Cartesian joystick commands. I implemented a
+                                            Jacobian pseudoinverse-based numerical inverse-kinematics
+                                            method to translate end-effector displacement commands
+                                            into joint-space targets.
+                                        </p>
+
+                                        <p class="project-note">
+                                            The calculated joint targets were passed to individual
+                                            PID controllers for motor positioning. The Cartesian
+                                            positioning architecture did not include an outer
+                                            end-effector feedback correction loop.
+                                        </p>
+
+                                        <p class="project-note">
+                                            I also integrated the manipulator control software with
+                                            the arm's motor controllers and servo-driven gripper
+                                            orientation, allowing pitch and yaw to be adjusted
+                                            independently through joystick input.
+                                        </p>
+                                    </div>
+
+                                    <!-- MECHANICAL AND ELECTRONICS INTEGRATION -->
+
+                                    <div class="project-section">
+                                        <span class="project-subheading mono">01.2.2 / CROSS-DISCIPLINARY INTEGRATION</span>
+
+                                        <h3>Designing for controllability</h3>
+
+                                        <p class="project-note">
+                                            Although the mechanical structure was designed by the
+                                            mechanical team, I was closely involved in its design
+                                            decisions. Proposed changes were discussed with me
+                                            to assess their implications for kinematics, joint
+                                            movement and software control.
+                                        </p>
+
+                                        <p class="project-note">
+                                            I also contributed to the arm's electronics development
+                                            and hardware integration, supporting the electronics
+                                            team where additional engineering work was needed.
+                                        </p>
+                                    </div>
+
+                                    <!-- SOFTWARE ARCHITECTURE -->
+
+                                    <div class="project-section">
+                                        <span class="project-subheading mono">01.2.3 / SOFTWARE ARCHITECTURE</span>
+
+                                        <h3>Distributed rover control with ROS</h3>
+
+                                        <p class="project-note">
+                                            Theia used ROS Kinetic as its communication framework,
+                                            with an NVIDIA Jetson TX2 as the onboard computer.
+                                            The rover and ground station exchanged commands over
+                                            Wi-Fi, while microcontrollers handled individual
+                                            motor and actuator functions.
+                                        </p>
+
+                                        <p class="project-note">
+                                            The software stack combined Python, C++, Arduino
+                                            programming and MATLAB. The wider software system
+                                            supported manipulator control, locomotion, sensor
+                                            integration and autonomous navigation.
+                                        </p>
+
+                                        <div class="project-tags mono">
+                                            ROS KINETIC / PYTHON / C++ / ARDUINO /
+                                            NVIDIA JETSON TX2 / MATLAB
+                                        </div>
+                                    </div>
+
+                                    <!-- THEIA VIDEO -->
+
+                                    <div class="project-video-grid rover-video-grid">
+                                        <div class="project-video-item">
+                                            <div class="project-video">
+                                                <iframe
+                                                    src="https://www.youtube-nocookie.com/embed/yelcbJX9zG4?start=4"
+                                                    title="Theia planetary rover demonstration"
+                                                    loading="lazy"
+                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                    referrerpolicy="strict-origin-when-cross-origin"
+                                                    allowfullscreen>
+                                                </iframe>
+                                            </div>
+                                            <span class="mono">THEIA / ROVER DEMONSTRATION</span>
+                                            <p>
+                                                Demonstration of the 2018 rover platform and
+                                                its integrated robotic systems.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                </div>
+
                             </div>
 
-                            <div class="media-placeholder">
-                                <span class="mono">PROJECT VIDEO / IMAGE</span>
-                                <p>Rover, robotic arm and FarmBot demonstrations.</p>
+                            <!-- FARMBOT -->
+
+                            <div class="project-section farmbot-section">
+                                <span class="project-subheading mono">02 / ROBOTIC FARM · CS 402 SENIOR PROJECT</span>
+
+                                <h3>Designing an autonomous indoor farming system</h3>
+
+                                <p class="project-note">
+                                    Robotic Farm was an autonomous indoor farming system inspired
+                                    by FarmBot. The mechanical prototype had been started before
+                                    I joined the project; I took responsibility for completing
+                                    the electronics and software, turning it into an integrated
+                                    system that could plant seeds, water crops, manage lighting,
+                                    monitor soil moisture and detect unwanted weed growth.
+                                </p>
+
+                                <p class="project-note">
+                                    I designed and implemented the electronics and control
+                                    architecture around a Raspberry Pi 3 and Arduino Mega.
+                                    I designed a custom PCB in DipTrace to bring together the
+                                    motor drivers, relay circuits, sensors, pumps, LED lighting
+                                    and emergency stop. The Arduino handled low-level motor and
+                                    actuator control, while the Raspberry Pi ran the higher-level
+                                    autonomy and ROS communication.
+                                </p>
+
+                                <figure class="project-figure project-figure-contained farmbot-figure farmbot-pcb">
+                                    <img
+                                        src="images/farmbot-pcb.png"
+                                        alt="Custom FarmBoard PCB design and assembled electronics enclosure"
+                                        loading="lazy">
+                                    <figcaption class="mono">
+                                        CUSTOM ELECTRONICS · FARMBOARD PCB AND CONTROL ENCLOSURE
+                                    </figcaption>
+                                </figure>
+
+                                <div class="project-section farmbot-subsection">
+                                    <span class="project-subheading mono">SOFTWARE ARCHITECTURE</span>
+
+                                    <h3>Connecting the interface, autonomy and hardware</h3>
+
+                                    <p class="project-note">
+                                        I built a web-based control and monitoring interface
+                                        using Flask, HTML, CSS and JavaScript. The application
+                                        communicated with ROS through rosbridge, while Python
+                                        nodes on the Raspberry Pi coordinated tasks and sent
+                                        commands to the Arduino Mega. I also created a dedicated
+                                        MySQL database for plant information, planting locations
+                                        and watering intervals.
+                                    </p>
+
+                                    <figure class="project-figure project-figure-contained farmbot-figure farmbot-architecture">
+                                        <img
+                                            src="images/farmbot-architecture.png"
+                                            alt="Robotic Farm software and hardware architecture connecting the web application, ROS, Raspberry Pi, Arduino, motors, tools and sensors"
+                                            loading="lazy">
+                                        <figcaption class="mono">
+                                            SYSTEM ARCHITECTURE · WEB APPLICATION / ROS / RASPBERRY PI / ARDUINO
+                                        </figcaption>
+                                    </figure>
+
+                                    <figure class="project-figure farmbot-figure farmbot-interface">
+                                        <img
+                                            src="images/farmbot-interface.png"
+                                            alt="Robotic Farm web interface showing crop placement and remote camera controls"
+                                            loading="lazy">
+                                        <figcaption class="mono">
+                                            WEB APPLICATION · CROP PLACEMENT AND REMOTE MONITORING
+                                        </figcaption>
+                                    </figure>
+                                </div>
+
+                                <div class="project-section farmbot-subsection">
+                                    <span class="project-subheading mono">AUTONOMOUS TASKS & COMPUTER VISION</span>
+
+                                    <h3>Automating the growing cycle</h3>
+
+                                    <p class="project-note">
+                                        The Raspberry Pi ran scheduled routines for watering,
+                                        LED control, soil-moisture measurements and weed
+                                        inspection. I implemented the task scheduling with
+                                        rospy timers and coordinated execution through ROS
+                                        topics. The system checked the robot's state before
+                                        accepting new commands, preventing user requests from
+                                        interrupting an active operation.
+                                    </p>
+
+                                    <p class="project-note">
+                                        For weed detection, I used OpenCV to process images
+                                        captured across a grid of the growing area. The vision
+                                        results were cross-checked against the plant locations
+                                        stored in the database so that the system could
+                                        distinguish planted crops from unwanted growth and
+                                        send weed-removal coordinates to the robot.
+                                    </p>
+
+                                    <figure class="project-figure farmbot-figure farmbot-weed">
+                                        <img
+                                            src="images/farmbot-weed-detection.png"
+                                            alt="Robotic Farm weed detection pipeline showing the camera image, image mask and identified plant regions"
+                                            loading="lazy">
+                                        <figcaption class="mono">
+                                            COMPUTER VISION · IMAGE PROCESSING AND WEED IDENTIFICATION
+                                        </figcaption>
+                                    </figure>
+
+                                    <div class="project-detail-grid">
+                                        <div>
+                                            <span class="mono">AUTOMATED FUNCTIONS</span>
+                                            <ul>
+                                                <li>Seed placement at selected coordinates</li>
+                                                <li>Scheduled watering</li>
+                                                <li>LED lighting schedules</li>
+                                                <li>Periodic soil-moisture measurements</li>
+                                                <li>Weekly weed detection and removal</li>
+                                                <li>Remote camera monitoring</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <span class="mono">TECHNOLOGIES</span>
+                                            <ul>
+                                                <li>Python / Flask / JavaScript</li>
+                                                <li>ROS / rospy / rosbridge</li>
+                                                <li>OpenCV</li>
+                                                <li>MySQL</li>
+                                                <li>Raspberry Pi 3 / Arduino Mega</li>
+                                                <li>DipTrace / PCB design</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="project-video-grid farmbot-video-grid">
+                                    <div class="project-video-item">
+                                        <div class="project-video">
+                                            <iframe
+                                                src="https://www.youtube-nocookie.com/embed/zxLQ45uOga4?cc_load_policy=1&cc_lang_pref=en"
+                                                title="Robotic Farm — Özyeğin University senior project"
+                                                loading="lazy"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                referrerpolicy="strict-origin-when-cross-origin"
+                                                allowfullscreen>
+                                            </iframe>
+                                        </div>
+                                        <span class="mono">ROBOTIC FARM / PROJECT DEMONSTRATION</span>
+                                        <p>Original Turkish project presentation with English subtitles available.</p>
+                                    </div>
+                                </div>
                             </div>
 
                         </div>
